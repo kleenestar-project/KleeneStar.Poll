@@ -160,3 +160,7 @@ template.status.cancelled.description=Die Umfrage wurde ohne Ergebnis beendet.
 template.transition.decide=Entscheiden
 template.transition.cancel=Abbrechen
 template.transition.reopen=Wieder öffnen
+
+# dashboard widget (WebDashboard/RunningPollsWidget)
+dashboard.widget.running.open=abstimmen
+dashboard.widget.running.allvoted=Sie haben in allen laufenden Umfragen abgestimmt.

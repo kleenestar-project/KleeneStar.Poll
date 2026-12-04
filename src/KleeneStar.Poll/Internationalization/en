@@ -160,3 +160,7 @@ template.status.cancelled.description=The poll was closed without a result.
 template.transition.decide=Decide
 template.transition.cancel=Cancel
 template.transition.reopen=Reopen
+
+# dashboard widget (WebDashboard/RunningPollsWidget)
+dashboard.widget.running.open=vote
+dashboard.widget.running.allvoted=You have voted in every running poll.
