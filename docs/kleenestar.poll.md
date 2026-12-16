@@ -52,7 +52,7 @@ voters answering yes or if need be.
 ## Lifecycle
 
 - **Create**: the dialog of the polls page, or the core's object wizard in a poll class; a poll
-  created without settings (wizard, automation, clone) gets a decision without options, which its
+  created without settings (wizard, automation, copy) gets a decision without options, which its
   page offers to complete.
 - **Vote**: while the poll runs (not closed, deadline not passed).
 - **Close** by hand (the dialog proposes the leading option; *none* fixes nothing), by the deadline
