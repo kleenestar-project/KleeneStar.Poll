@@ -534,7 +534,7 @@ namespace KleeneStar.Poll.WebManager
 
         /// <summary>
         /// Gives a poll created without settings - through the object wizard, an automation or a
-        /// clone - its settings: a decision without options, which its page offers to complete.
+        /// copy - its settings: a decision without options, which its page offers to complete.
         /// A template may preset the type (<c>kleenestar.poll:type</c>).
         /// </summary>
         /// <param name="entity">The object added.</param>

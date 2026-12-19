@@ -1,3 +1,5 @@
+using KleeneStar.Core;
+using KleeneStar.Core.WebPermission;
 using KleeneStar.Model.Entities;
 using KleeneStar.Poll.WebPoll;
 using ObjectEntity = KleeneStar.Model.Entities.Object;
@@ -333,6 +335,54 @@ namespace KleeneStar.Poll.Test.WebManager
         /// The running polls of a workspace leave out closed and expired polls and those of
         /// other workspaces, list the next deadline first and say whether the reader voted.
         /// </summary>
+        /// <summary>
+        /// Verifies that a previous vote grants no access when a workspace or class restricts a poll.
+        /// </summary>
+        /// <param name="scope">The scope on which another group receives a profile.</param>
+        [Theory]
+        [InlineData(PermissionScope.Workspace)]
+        [InlineData(PermissionScope.Class)]
+        public void PreviousVoteDoesNotPreserveAccess(string scope)
+        {
+            // arrange
+            var database = nameof(PreviousVoteDoesNotPreserveAccess) + scope;
+            Seed(database);
+            var (id, options) = Create(database, DecisionPollType.TypeKey, WorkspaceId, "Which?", 2, x => x.HideResults = true);
+            var manager = PollHub.PollManager;
+            using var acting = CoreHub.SessionManager.BeginIdentity(AliceId);
+            var poll = CoreHub.ObjectManager.GetObject(id);
+            Assert.NotNull(poll);
+            manager.Vote(id, AliceId, new Dictionary<Guid, PollAnswer> { [options[0].Id] = PollAnswer.Yes });
+            Assert.True(Assert.Single(manager.GetRunning(Team(database), AliceId, DateTime.UtcNow, 10)).Voted);
+
+            using (var db = PollHubFixture.CreateDbContext(database))
+            {
+                var group = new Group { Name = "Reviewers" };
+                db.Groups.Add(group);
+                db.PermissionAssignments.Add(new PermissionAssignment
+                {
+                    Scope = scope,
+                    ScopeId = (scope == PermissionScope.Workspace ? WorkspaceId : ClassId).ToString(),
+                    GroupId = group.Id,
+                    Policy = scope == PermissionScope.Workspace ? "workspace_view_policy" : "object_view_policy",
+                    Created = DateTime.UtcNow
+                });
+                db.SaveChanges();
+            }
+
+            // act
+            var running = manager.GetRunning(Team(database), AliceId, DateTime.UtcNow, 10);
+            var mayVote = PollAuthorization.MayVote(poll, null);
+            var mayWrite = PollAuthorization.MayWrite(poll, null);
+            var maySeeResults = PollAuthorization.MaySeeResults(poll, manager.GetPoll(id), null);
+
+            // validation
+            Assert.Empty(running);
+            Assert.False(mayVote);
+            Assert.False(mayWrite);
+            Assert.False(maySeeResults);
+        }
+
         [Fact]
         public void GetRunningListsTheOpenPollsOfTheWorkspace()
         {

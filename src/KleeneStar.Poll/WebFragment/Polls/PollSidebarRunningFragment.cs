@@ -26,6 +26,7 @@ namespace KleeneStar.Poll.WebFragment.Polls
     [Scope<global::KleeneStar.Poll.WWW.Polls._workspacekey_.Index>]
     [Scope<global::KleeneStar.Poll.WWW.Poll._objectkey_.Index>]
     [Condition<global::KleeneStar.Core.WebPermission.PolicyCondition<WorkspaceViewPolicy>>]
+    [Condition<global::KleeneStar.Core.WebFragment.Object.WorkspaceConcreteCondition>]
     [Order(10)]
     [Cache]
     public sealed class PollSidebarRunningFragment : FragmentControlSidebarItemLink
