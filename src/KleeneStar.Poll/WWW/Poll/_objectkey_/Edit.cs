@@ -12,7 +12,7 @@ namespace KleeneStar.Poll.WWW.Poll._objectkey_
     /// The page behind the dialog changing the question, the options and the settings of a poll. It is opened as a modal; its form is a fragment scoped
     /// to it.
     /// </summary>
-    [WebIcon<IconPenToSquare>]
+    [WebIcon<IconPen>]
     [Title("kleenestar.poll:poll.edit.title")]
     [Scope<IScopeGeneral>]
     public sealed class Edit : IPage<VisualTreeWebApp>, IScope
