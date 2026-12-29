@@ -199,7 +199,7 @@ namespace KleeneStar.Poll.WebPoll
             {
                 errors[Options] = I18N.Translate(request, "kleenestar.poll:poll.options.many", PollOptionText.MaxOptions);
             }
-            else if (options.Count < (draft.Type.Graded ? 1 : 2))
+            else if (options.Count < MinOptions(draft.Type))
             {
                 errors[Options] = I18N.Translate(request, draft.Type.Graded ? "kleenestar.poll:poll.options.one" : "kleenestar.poll:poll.options.two");
             }
@@ -234,6 +234,17 @@ namespace KleeneStar.Poll.WebPoll
             }
 
             return draft;
+        }
+
+        /// <summary>
+        /// Returns how many options a poll needs: a single date can be voted on, a single choice
+        /// is none.
+        /// </summary>
+        /// <param name="type">The type of the poll.</param>
+        /// <returns>The number.</returns>
+        public static int MinOptions(IPollType type)
+        {
+            return type.Graded ? 1 : 2;
         }
 
         /// <summary>

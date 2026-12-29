@@ -9,7 +9,6 @@ using WebExpress.WebCore.Internationalization;
 using WebExpress.WebCore.WebAttribute;
 using WebExpress.WebCore.WebMessage;
 using WebExpress.WebCore.WebRestApi;
-using PollEntity = KleeneStar.Model.Entities.Poll;
 
 namespace KleeneStar.Poll.WWW.Api._1_.Polls._workspacekey_
 {
@@ -93,15 +92,9 @@ namespace KleeneStar.Poll.WWW.Api._1_.Polls._workspacekey_
                 return FormAnswer.Messages(errors);
             }
 
-            var identityId = PollRequest.Identity(request);
-            var entity = PollObjects.Create(@class, draft.Summary, draft.Description, identityId);
-            var manager = PollHub.PollManager;
+            var entity = PollObjects.Create(@class, draft.Summary, draft.Description, PollRequest.Identity(request));
 
-            // the object manager gave the new object default settings; the dialog's replace them
-            var poll = manager.GetPoll(entity.Id) ?? new PollEntity { ObjectId = entity.Id };
-            PollForm.Apply(draft, poll);
-            manager.SavePoll(poll);
-            manager.SetOptions(entity.Id, draft.Options);
+            PollObjects.Configure(entity, draft);
 
             CoreHub.AddNotification(I18N.Translate(request, "kleenestar.poll:kind.label"), I18N.Translate(request, "kleenestar.poll:poll.add.done", entity.Key, entity.Summary));
 
