@@ -22,6 +22,7 @@ namespace KleeneStar.Poll.WWW.Api._1_.Poll._objectkey_
     [Title("kleenestar.poll:poll.edit.title")]
     [ObjectKeySegment]
     [Cache]
+    [WriteScope(AccessTokenScope.WriteTickets)]
     public sealed class Index : IRestApi
     {
         /// <summary>

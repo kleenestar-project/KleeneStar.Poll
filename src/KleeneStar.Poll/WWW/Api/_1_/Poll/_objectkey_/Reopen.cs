@@ -1,3 +1,4 @@
+using KleeneStar.Core.WebAttribute;
 using KleeneStar.Core;
 using KleeneStar.Poll.WebPoll;
 using KleeneStar.Poll.WebRestApi;
@@ -16,6 +17,7 @@ namespace KleeneStar.Poll.WWW.Api._1_.Poll._objectkey_
     /// </summary>
     [Title("kleenestar.poll:reopen.title")]
     [Cache]
+    [WriteScope(Model.Entities.AccessTokenScope.WriteTickets)]
     public sealed class Reopen : IRestApi
     {
         /// <summary>
