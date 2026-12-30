@@ -3,6 +3,7 @@ using KleeneStar.Core;
 using KleeneStar.Poll.WebPoll;
 using KleeneStar.Poll.WebRestApi;
 using System.Collections.Generic;
+using System.Net;
 using WebExpress.WebCore.Internationalization;
 using WebExpress.WebCore.WebAttribute;
 using WebExpress.WebCore.WebMessage;
@@ -45,7 +46,8 @@ namespace KleeneStar.Poll.WWW.Api._1_.Poll._objectkey_
             return FormAnswer.Json(new Dictionary<string, object>
             {
                 ["data"] = new Dictionary<string, object>(),
-                ["prolog"] = I18N.Translate(request, "kleenestar.poll:reopen.prolog", entity.Summary)
+                // the dialog inserts it as markup
+                ["prolog"] = WebUtility.HtmlEncode(I18N.Translate(request, "kleenestar.poll:reopen.prolog", entity.Summary))
             });
         }
 
