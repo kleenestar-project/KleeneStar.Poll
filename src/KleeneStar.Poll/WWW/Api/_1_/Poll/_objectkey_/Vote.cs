@@ -1,3 +1,4 @@
+using KleeneStar.Core.WebAttribute;
 using KleeneStar.Core;
 using KleeneStar.Model.Entities;
 using KleeneStar.Poll.WebPoll;
@@ -30,6 +31,7 @@ namespace KleeneStar.Poll.WWW.Api._1_.Poll._objectkey_
     /// </remarks>
     [Title("kleenestar.poll:vote.title")]
     [Cache]
+    [WriteScope(AccessTokenScope.WriteTickets)]
     public sealed class Vote : IRestApi
     {
         /// <summary>Prefix of the inputs answering one option of a graded poll.</summary>

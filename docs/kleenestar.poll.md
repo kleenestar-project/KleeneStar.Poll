@@ -53,7 +53,8 @@ voters answering yes or if need be.
 
 - **Create**: the dialog of the polls page, or the core's object wizard in a poll class; a poll
   created without settings (wizard, automation, copy) gets a decision without options, which its
-  page offers to complete.
+  page offers to complete. The MCP server creates one through `WebPoll/PollCreator` (the core's
+  `IObjectKindCreator`, tool `create_poll`), under the rules of the dialog but with ISO dates only.
 - **Vote**: while the poll runs (not closed, deadline not passed).
 - **Close** by hand (the dialog proposes the leading option; *none* fixes nothing), by the deadline
   (`PollCloser` every `AutoCloseInterval` minutes, without actor, idempotent on several replicas)

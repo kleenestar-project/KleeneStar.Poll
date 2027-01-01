@@ -4,6 +4,7 @@ using KleeneStar.Model.Entities;
 using System;
 using System.Linq;
 using ObjectEntity = KleeneStar.Model.Entities.Object;
+using PollEntity = KleeneStar.Model.Entities.Poll;
 
 namespace KleeneStar.Poll.WebPoll
 {
@@ -52,6 +53,23 @@ namespace KleeneStar.Poll.WebPoll
             }
 
             return entity;
+        }
+
+        /// <summary>
+        /// Gives a poll object just created the settings and options of a draft.
+        /// </summary>
+        /// <param name="entity">The poll object.</param>
+        /// <param name="draft">The draft.</param>
+        public static void Configure(ObjectEntity entity, PollDraft draft)
+        {
+            var manager = PollHub.PollManager;
+
+            // the manager gave the new object default settings; the draft's replace them
+            var poll = manager.GetPoll(entity.Id) ?? new PollEntity { ObjectId = entity.Id };
+
+            PollForm.Apply(draft, poll);
+            manager.SavePoll(poll);
+            manager.SetOptions(entity.Id, draft.Options);
         }
 
         /// <summary>
